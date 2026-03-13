@@ -2,32 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  font-family: 'Poppins', sans-serif;
+  background-color: #0F172A;
+  color: #F8FAFC;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-primary to-primary-400 hover:from-primary-700 hover:to-primary-500 transition-all duration-300 shadow-lg hover:shadow-primary/25;
+  }
+
+  .btn-accent {
+    @apply px-6 py-3 rounded-xl font-semibold text-secondary-900 bg-gradient-to-r from-accent to-accent-400 hover:from-accent-600 hover:to-accent-500 transition-all duration-300 shadow-lg hover:shadow-accent/25;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 rounded-xl font-semibold border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300;
+  }
+
+  .btn-ghost {
+    @apply px-6 py-3 rounded-xl font-semibold text-secondary-300 hover:text-white hover:bg-secondary-800 transition-all duration-300;
+  }
+
+  .card {
+    @apply bg-secondary-800/50 backdrop-blur-sm border border-secondary-700 rounded-2xl;
+  }
+
+  .card-glow {
+    @apply bg-secondary-800/50 backdrop-blur-sm border border-primary/30 rounded-2xl shadow-lg shadow-primary/10;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 to-accent bg-clip-text text-transparent;
+  }
+
+  .input-field {
+    @apply w-full bg-secondary-800 border border-secondary-700 rounded-xl px-4 py-3 text-white placeholder-secondary-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors;
+  }
+
+  .stars-bg {
+    background-image:
+      radial-gradient(2px 2px at 20px 30px, #F59E0B, transparent),
+      radial-gradient(2px 2px at 40px 70px, #A78BFA, transparent),
+      radial-gradient(1px 1px at 90px 40px, #FBBF24, transparent),
+      radial-gradient(2px 2px at 160px 120px, #7C3AED, transparent),
+      radial-gradient(1px 1px at 230px 80px, #F59E0B, transparent),
+      radial-gradient(2px 2px at 300px 160px, #C4B5FD, transparent),
+      radial-gradient(1px 1px at 380px 60px, #FBBF24, transparent),
+      radial-gradient(2px 2px at 450px 140px, #A78BFA, transparent);
+    background-size: 500px 200px;
+    animation: twinkle 4s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
   }
 }
